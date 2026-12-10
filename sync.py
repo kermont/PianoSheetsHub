@@ -38,13 +38,41 @@ def all_messages():
     return msgs
 
 
+def decode(data):
+    """메모장 파일: UTF-8(BOM 포함) / UTF-16(BOM) / ANSI(CP949) 모두 받기."""
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return data.decode("utf-16")
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        pass
+    if data.count(b"\x00") > len(data) // 4:  # BOM 없는 UTF-16
+        return data.decode("utf-16-le", "replace")
+    return data.decode("cp949", "replace")
+
+
+def looks_like_sheet(line):
+    """제목이 아니라 악보 줄처럼 보이는가 (괄호/기호가 있거나 한 글자 토큰이 대부분)."""
+    line = line.strip()
+    if any(c in line for c in "[]|{}") or len(line) > 60:
+        return True
+    toks = line.split()
+    return len(toks) >= 4 and sum(len(x) == 1 for x in toks) * 2 > len(toks)
+
+
 def text_of(m):
     t = (m.get("content") or "").strip()
     for a in m.get("attachments", []):
-        name = (a.get("filename") or "").lower()
-        if name.endswith(".txt") and a.get("size", 0) < 200_000:
-            body = get(a["url"], raw=True).decode("utf-8", "replace")
-            t = (t + "\n" + body).strip() if t else body.strip()
+        fname = a.get("filename") or ""
+        if fname.lower().endswith(".txt") and a.get("size", 0) < 200_000:
+            body = decode(get(a["url"], raw=True)).replace("\r", "").strip()
+            if not t:
+                stem = fname[:-4].replace("_", " ").strip()
+                first = body.split("\n", 1)[0]
+                # 본문 없이 파일만 올렸고 첫 줄이 악보면 파일 이름을 제목으로
+                if looks_like_sheet(first):
+                    t = stem if stem.lower() not in ("message", "") else "Untitled"
+            t = (t + "\n" + body).strip() if t else body
             break
     return t
 
