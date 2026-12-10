@@ -6,7 +6,7 @@
   길어서 디스코드가 message.txt 파일로 바꿔 올려도 된다 (첫 줄 제목, 나머지 악보).
 메시지를 지우면 다음 동기화 때 월드에서도 빠진다 (매번 채널 전체로 새로 만든다).
 """
-import json, os, sys, urllib.error, urllib.request
+import json, os, re, sys, urllib.error, urllib.request
 
 TOKEN = os.environ.get("DISCORD_TOKEN", "")
 CHANNEL = os.environ.get("DISCORD_CHANNEL_ID", "").strip()
@@ -54,6 +54,8 @@ def decode(data):
 def looks_like_sheet(line):
     """제목이 아니라 악보 줄처럼 보이는가 (괄호/기호가 있거나 한 글자 토큰이 대부분)."""
     line = line.strip()
+    if re.match(r"^[A-Za-z ]{3,20}:\s*[-+]?\d", line):  # midi-converter 머리줄 (Transposition: -2 등)
+        return True
     if any(c in line for c in "[]|{}") or len(line) > 60:
         return True
     toks = line.split()
