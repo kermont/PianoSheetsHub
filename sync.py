@@ -56,6 +56,8 @@ def looks_like_sheet(line):
     line = line.strip()
     if re.match(r"^[A-Za-z ]{3,20}:\s*[-+]?\d", line):  # midi-converter 머리줄 (Transposition: -2 등)
         return True
+    if re.search(r"transpos|조옮김|移調|移调", line, re.I):  # "Transpose by +4" 같은 조옮김 줄은 제목이 아님
+        return True
     if any(c in line for c in "[]|{}") or len(line) > 60:
         return True
     toks = line.split()
@@ -146,6 +148,8 @@ def main():
                 genre = g2 if g2 != "hub" else genre
                 rest2 = rest3
             title, body = first, rest2
+            if re.search(r"transpos|조옮김|移調|移调", first, re.I):
+                title, body = "Untitled", rest   # 조옮김 줄은 본문에 남겨 월드가 읽게
         else:
             title, body = htitle, rest
         title = title.strip().lstrip("#").strip()[:60] or "Untitled"
