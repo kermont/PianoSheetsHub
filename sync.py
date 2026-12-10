@@ -1,0 +1,81 @@
+"""Discord 채널의 메시지를 모두 읽어 docs/sheets.txt 로 만든다 (월드가 이 파일을 내려받음).
+
+메시지 형식 (고인물 채널에 올리는 법):
+    첫 줄 = 곡 제목
+    둘째 줄부터 = 악보 글자 (midi-converter 의 Copy Text 그대로)
+  길어서 디스코드가 message.txt 파일로 바꿔 올려도 된다 (첫 줄 제목, 나머지 악보).
+메시지를 지우면 다음 동기화 때 월드에서도 빠진다 (매번 채널 전체로 새로 만든다).
+"""
+import json, os, sys, urllib.request
+
+TOKEN = os.environ.get("DISCORD_TOKEN", "")
+CHANNEL = os.environ.get("DISCORD_CHANNEL_ID", "")
+OUT = "docs/sheets.txt"
+MAX_SHEET = 12000          # 월드 쪽 한 곡 최대 글자 수와 맞춤
+MAX_TOTAL = 900_000        # 파일 전체 상한 (VRChat 문자열 다운로드 여유)
+API = "https://discord.com/api/v10"
+
+
+def get(url, raw=False):
+    req = urllib.request.Request(url, headers={"Authorization": "Bot " + TOKEN, "User-Agent": "PianoSheetsHub (sync, 1.0)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = r.read()
+    return data if raw else json.loads(data)
+
+
+def all_messages():
+    msgs, before = [], None
+    while True:
+        url = f"{API}/channels/{CHANNEL}/messages?limit=100" + (f"&before={before}" if before else "")
+        page = get(url)
+        if not page:
+            break
+        msgs.extend(page)
+        before = page[-1]["id"]
+        if len(page) < 100:
+            break
+    msgs.reverse()  # 오래된 것부터
+    return msgs
+
+
+def text_of(m):
+    t = (m.get("content") or "").strip()
+    for a in m.get("attachments", []):
+        name = (a.get("filename") or "").lower()
+        if name.endswith(".txt") and a.get("size", 0) < 200_000:
+            body = get(a["url"], raw=True).decode("utf-8", "replace")
+            t = (t + "\n" + body).strip() if t else body.strip()
+            break
+    return t
+
+
+def main():
+    if not TOKEN or not CHANNEL:
+        print("DISCORD_TOKEN / DISCORD_CHANNEL_ID secret 이 없습니다", file=sys.stderr)
+        sys.exit(1)
+    out, total, n = [], 0, 0
+    for m in all_messages():
+        if m.get("author", {}).get("bot"):
+            continue
+        t = text_of(m).replace("\r", "")
+        if "\n" not in t:
+            continue  # 제목만 있거나 잡담 한 줄은 건너뜀
+        title, body = t.split("\n", 1)
+        title = title.strip().lstrip("#").strip()[:60] or "Untitled"
+        body = body.strip("\n")
+        if body.startswith("```"):  # 코드블록으로 올린 경우
+            body = body.strip("`").split("\n", 1)[-1]
+        body = body.replace("\n### ", "\n# ")[:MAX_SHEET]
+        who = m.get("author", {}).get("global_name") or m.get("author", {}).get("username") or ""
+        block = f"### {title}" + (f" ({who})" if who else "") + "\n" + body + "\n"
+        if total + len(block) > MAX_TOTAL:
+            break
+        out.append(block); total += len(block); n += 1
+    os.makedirs("docs", exist_ok=True)
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        f.write("".join(out))
+    print(f"{n} sheets, {total} chars")
+
+
+if __name__ == "__main__":
+    main()

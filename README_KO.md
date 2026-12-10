@@ -1,0 +1,31 @@
+# 피아노 월드 고인물 악보 허브
+
+디스코드 고인물 채널에 악보를 올리면 10분 안에 월드의 "고인물" 악보 목록에 자동으로 들어갑니다.
+(디스코드 → GitHub Actions 가 10분마다 채널을 읽어 `docs/sheets.txt` 를 갱신 → 월드가 입장할 때 내려받음)
+
+## 올리는 법 (고인물용)
+- 첫 줄: 곡 제목
+- 둘째 줄부터: 악보 글자 (midi-converter.arijan.dev 에서 **Copy Text** 한 그대로)
+- 길면 디스코드가 자동으로 `message.txt` 파일로 바꿔도 됩니다.
+- 메시지를 지우면 다음 동기화 때 월드에서도 빠집니다. 고칠 땐 메시지를 수정하면 됩니다.
+- 이미 월드에 들어와 있는 사람은 다시 들어와야 새 곡이 보입니다.
+
+## 처음 한 번 설정 (사장님)
+1. **GitHub 저장소 만들기**: 이 폴더 내용을 새 공개(Public) 저장소에 올립니다.
+2. **GitHub Pages 켜기**: 저장소 Settings → Pages → Source: `Deploy from a branch`, Branch: `main` / 폴더 `/docs`.
+   주소는 `https://<아이디>.github.io/<저장소이름>/sheets.txt` 가 됩니다. (github.io 는 VRChat 신뢰 주소라 따로 허용 설정이 필요 없습니다)
+3. **디스코드 봇 만들기**: https://discord.com/developers/applications → New Application → Bot
+   - `MESSAGE CONTENT INTENT` 켜기 (메시지 내용을 읽으려면 필요)
+   - Reset Token 으로 토큰 복사 (남에게 절대 보여주지 말 것)
+   - OAuth2 → URL Generator: scope `bot`, 권한 `View Channels` + `Read Message History` → 나온 링크로 내 서버에 초대
+4. **고인물 채널**: 고인물 역할만 글을 쓸 수 있게 채널 권한 설정. 봇은 읽기만 하면 됩니다.
+   채널 ID: 디스코드 설정 → 고급 → 개발자 모드 켜기 → 채널 우클릭 → ID 복사
+5. **GitHub Secrets**: 저장소 Settings → Secrets and variables → Actions → New repository secret
+   - `DISCORD_TOKEN` = 봇 토큰
+   - `DISCORD_CHANNEL_ID` = 채널 ID
+6. Actions 탭 → `sync-sheets` → `Run workflow` 로 한 번 돌려 보고 `docs/sheets.txt` 가 채워지는지 확인.
+7. 월드: `Lounge/UserSheets` 의 **Hub Url** 에 2번 주소를 넣고 다시 업로드.
+
+## 참고
+- GitHub 의 예약 실행은 몇 분씩 늦어질 수 있습니다. 급하면 Actions 탭에서 수동 실행.
+- 저장소가 60일 동안 아무 변화가 없으면 GitHub 이 예약 실행을 멈춥니다 → Actions 탭에서 다시 켜면 됩니다.

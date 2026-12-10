@@ -1,0 +1,26 @@
+# Discord 고인물 채널 -> docs/sheets.txt (GitHub Pages) 자동 반영
+name: sync-sheets
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # 10분마다 (GitHub 사정으로 몇 분 늦을 수 있음)
+  workflow_dispatch: {}       # Actions 탭에서 수동 실행도 가능
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build sheets.txt from Discord
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+        run: python sync.py
+      - name: Commit if changed
+        run: |
+          git config user.name "sheet-bot"
+          git config user.email "sheet-bot@users.noreply.github.com"
+          git add docs/sheets.txt
+          git diff --cached --quiet || (git commit -m "sync sheets" && git push)
