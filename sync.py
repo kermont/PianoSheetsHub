@@ -62,6 +62,44 @@ def looks_like_sheet(line):
     return len(toks) >= 4 and sum(len(x) == 1 for x in toks) * 2 > len(toks)
 
 
+# (2026-12-10) 메모장 머리줄: "제목: ..." / "장르: ..." (+ "조옮김: -2" 는 본문에 그대로 두면 월드가 읽음)
+TITLE_RE = re.compile(r"^\s*(제목|곡\s*이름|곡명|곡|title|song)\s*[:：=]\s*(.+?)\s*$", re.I)
+GENRE_RE = re.compile(r"^\s*(장르|목록|분류|카테고리|genre|category)\s*[:：=]\s*(.+?)\s*$", re.I)
+GENRES = [  # 월드 메인 목록 칸 키 (클래식/뉴에이지/K-POP/애니/OST, 나머지는 hub = '고인물' 칸)
+    ("classic", ["클래식", "classic", "クラシック", "古典"]),
+    ("newage", ["뉴에이지", "뉴 에이지", "newage", "new age", "new-age", "ニューエイジ", "新世纪"]),
+    ("kpop", ["k-pop", "kpop", "k pop", "케이팝", "가요", "케이 팝"]),
+    ("anime", ["애니", "애니메이션", "anime", "animation", "アニメ", "动漫", "動漫"]),
+    ("ost", ["ost", "영화", "드라마", "게임", "movie", "film", "drama", "game", "サントラ", "原声"]),
+]
+
+
+def genre_key(g):
+    g = (g or "").strip().lower()
+    for key, words in GENRES:
+        if any(w in g for w in words):
+            return key
+    return "hub"
+
+
+def split_header(t):
+    """맨 위 몇 줄의 제목:/장르: 를 떼어 낸다. (title or None, genre key, 나머지 글)"""
+    lines = t.split("\n")
+    title, genre, i = None, "hub", 0
+    while i < len(lines) and i < 8:
+        ln = lines[i]
+        if not ln.strip():
+            i += 1; continue
+        m = TITLE_RE.match(ln)
+        if m and title is None:
+            title = m.group(2)[:60]; i += 1; continue
+        m = GENRE_RE.match(ln)
+        if m:
+            genre = genre_key(m.group(2)); i += 1; continue
+        break
+    return title, genre, "\n".join(lines[i:])
+
+
 def text_of(m):
     t = (m.get("content") or "").strip()
     for a in m.get("attachments", []):
@@ -98,13 +136,26 @@ def main():
         t = text_of(m).replace("\r", "")
         if "\n" not in t:
             continue  # 제목만 있거나 잡담 한 줄은 건너뜀
-        title, body = t.split("\n", 1)
+        # 메시지 본문 + 메모장 내용 어디에 적었든 머리줄(제목:/장르:)을 찾는다
+        htitle, genre, rest = split_header(t)
+        if htitle is None:
+            first, rest2 = rest.split("\n", 1) if "\n" in rest else (rest, "")
+            # 첫 줄이 '제목:' 없이 그냥 제목이고 그 다음에 장르 줄이 올 수도 있음
+            t2, g2, rest3 = split_header(rest2)
+            if g2 != "hub" or t2:
+                genre = g2 if g2 != "hub" else genre
+                rest2 = rest3
+            title, body = first, rest2
+        else:
+            title, body = htitle, rest
         title = title.strip().lstrip("#").strip()[:60] or "Untitled"
         body = body.strip("\n")
         if body.startswith("```"):  # 코드블록으로 올린 경우
             body = body.strip("`").split("\n", 1)[-1]
+        body = "\n".join(l for l in body.split("\n") if not l.lstrip().startswith("//"))   # template help lines
+        body = body.replace("(이 줄을 지우고 악보 글자를 붙여 넣으세요)", "").strip("\n")
         body = body.replace("\n### ", "\n# ")[:MAX_SHEET]
-        block = f"### {title}\n" + body + "\n"   # (2026-12-10) no uploader name in the world list
+        block = f"### {title}\nGenre: {genre}\n" + body + "\n"   # no uploader name; Genre = main-list column
         if total + len(block) > MAX_TOTAL:
             break
         out.append(block); total += len(block); n += 1
