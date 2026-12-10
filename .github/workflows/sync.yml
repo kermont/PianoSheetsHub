@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: "*/10 * * * *"   # 10분마다 (GitHub 사정으로 몇 분 늦을 수 있음)
   workflow_dispatch: {}       # Actions 탭에서 수동 실행도 가능
+concurrency: { group: sync-sheets, cancel-in-progress: false }   # 사진 인식이 길어져도 실행이 겹치지 않게
 permissions:
   contents: write
 jobs:
@@ -13,6 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Install image OCR deps
+        run: pip install --quiet numpy pillow
       - name: Build sheets.txt from Discord
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
@@ -22,5 +25,5 @@ jobs:
         run: |
           git config user.name "sheet-bot"
           git config user.email "sheet-bot@users.noreply.github.com"
-          git add docs/sheets.txt
+          git add docs/sheets.txt docs/ocr_cache.json
           git diff --cached --quiet || (git commit -m "sync sheets" && git push)

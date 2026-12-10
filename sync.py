@@ -102,8 +102,74 @@ def split_header(t):
     return title, genre, "\n".join(lines[i:])
 
 
+# ---- (2026-12-10) 사진 악보: midi-converter 화면 캡처 -> img_ocr.py 로 글자 인식 ----
+IMG_EXT = (".png", ".jpg", ".jpeg", ".webp")
+CACHE_PATH = os.path.join("docs", "ocr_cache.json")   # 첨부 id -> 인식 글자 ("" = 실패). 매번 다시 읽지 않게
+MAX_UNSURE = 0.02                                       # 자신 없는 글자가 이 비율을 넘으면 넣지 않음
+_cache = None
+
+
+def ocr_cache():
+    global _cache
+    if _cache is None:
+        try:
+            with open(CACHE_PATH, encoding="utf-8") as f:
+                _cache = json.load(f)
+        except (OSError, ValueError):
+            _cache = {}
+    return _cache
+
+
+def ocr_image(a):
+    key = str(a.get("id") or a.get("url"))
+    c = ocr_cache()
+    if key in c:
+        return c[key]
+    text = ""
+    try:
+        import tempfile
+        import img_ocr
+        data = get(a["url"], raw=True)
+        ext = os.path.splitext(a.get("filename") or "x.png")[1] or ".png"
+        with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as f:
+            f.write(data); tmp = f.name
+        try:
+            lines, low, total, _ = img_ocr.recognise(tmp)
+        finally:
+            os.unlink(tmp)
+        if total and low / total <= MAX_UNSURE:
+            text = "\n".join(ln[0].rstrip() for ln in lines).strip()
+        print(f"OCR {a.get('filename')}: {total} glyphs, {low} unsure -> {'ok' if text else 'skip'}")
+    except Exception as e:   # 인식 실패해도 다른 악보 동기화는 계속
+        print(f"OCR {a.get('filename')} 실패: {e}", file=sys.stderr)
+    c[key] = text
+    return text
+
+
+def save_ocr_cache(used):
+    c = {k: v for k, v in ocr_cache().items() if k in used}   # 지운 메시지의 캐시는 버림
+    with open(CACHE_PATH, "w", encoding="utf-8") as f:
+        json.dump(c, f, ensure_ascii=False)
+
+
+_used_imgs = set()
+
+
 def text_of(m):
     t = (m.get("content") or "").strip()
+    imgs = [a for a in m.get("attachments", []) if (a.get("filename") or "").lower().endswith(IMG_EXT) and a.get("size", 0) < 8_000_000]
+    if imgs and not any((a.get("filename") or "").lower().endswith(".txt") for a in m.get("attachments", [])):
+        parts = []
+        for a in sorted(imgs, key=lambda a: a.get("filename") or ""):   # 여러 장이면 파일 이름 순서
+            _used_imgs.add(str(a.get("id") or a.get("url")))
+            parts.append(ocr_image(a))
+        if not all(parts):
+            return ""   # 한 장이라도 못 읽으면 곡 전체를 넣지 않음 (반쪽 악보 방지)
+        body = "\n".join(parts)
+        if not t:
+            stem = os.path.splitext(imgs[0].get("filename") or "")[0].replace("_", " ").strip()
+            t = stem if stem.lower() not in ("image", "unknown", "") else "Untitled"
+        return t + "\n" + body
     for a in m.get("attachments", []):
         fname = a.get("filename") or ""
         if fname.lower().endswith(".txt") and a.get("size", 0) < 200_000:
@@ -166,6 +232,7 @@ def main():
     os.makedirs("docs", exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("".join(out))
+    save_ocr_cache(_used_imgs)
     print(f"{n} sheets, {total} chars")
 
 
