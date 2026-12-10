@@ -6,10 +6,10 @@
   길어서 디스코드가 message.txt 파일로 바꿔 올려도 된다 (첫 줄 제목, 나머지 악보).
 메시지를 지우면 다음 동기화 때 월드에서도 빠진다 (매번 채널 전체로 새로 만든다).
 """
-import json, os, sys, urllib.request
+import json, os, sys, urllib.error, urllib.request
 
 TOKEN = os.environ.get("DISCORD_TOKEN", "")
-CHANNEL = os.environ.get("DISCORD_CHANNEL_ID", "")
+CHANNEL = os.environ.get("DISCORD_CHANNEL_ID", "").strip()
 OUT = "docs/sheets.txt"
 MAX_SHEET = 12000          # 월드 쪽 한 곡 최대 글자 수와 맞춤
 MAX_TOTAL = 900_000        # 파일 전체 상한 (VRChat 문자열 다운로드 여유)
@@ -53,8 +53,16 @@ def main():
     if not TOKEN or not CHANNEL:
         print("DISCORD_TOKEN / DISCORD_CHANNEL_ID secret 이 없습니다", file=sys.stderr)
         sys.exit(1)
+    try:
+        msgs = all_messages()
+    except urllib.error.HTTPError as e:
+        hint = {401: "봇 토큰이 틀렸거나 재발급됨 -> DISCORD_TOKEN 갱신",
+                403: "봇이 채널을 볼 권한 없음 (채널 보기/메시지 기록 보기) 또는 MESSAGE CONTENT INTENT 꺼짐",
+                404: "채널 ID 가 틀림 (서버 ID 가 아니라 채널 우클릭 -> 채널 ID 복사) 또는 봇이 그 서버에 없음"}.get(e.code, "")
+        print(f"Discord API {e.code}: {e.read()[:200]!r}\n{hint}", file=sys.stderr)
+        sys.exit(1)
     out, total, n = [], 0, 0
-    for m in all_messages():
+    for m in msgs:
         if m.get("author", {}).get("bot"):
             continue
         t = text_of(m).replace("\r", "")
