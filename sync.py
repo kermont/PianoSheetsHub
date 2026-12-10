@@ -104,8 +104,7 @@ def main():
         if body.startswith("```"):  # 코드블록으로 올린 경우
             body = body.strip("`").split("\n", 1)[-1]
         body = body.replace("\n### ", "\n# ")[:MAX_SHEET]
-        who = m.get("author", {}).get("global_name") or m.get("author", {}).get("username") or ""
-        block = f"### {title}" + (f" ({who})" if who else "") + "\n" + body + "\n"
+        block = f"### {title}\n" + body + "\n"   # (2026-12-10) no uploader name in the world list
         if total + len(block) > MAX_TOTAL:
             break
         out.append(block); total += len(block); n += 1
