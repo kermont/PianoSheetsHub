@@ -120,3 +120,112 @@ j l k l
 x l k l j l k l
 [ex] [ul] [yk] [ul] [tsj] [ul] [ydk] [ul]
 [ex] [ul] 8 [yk] [ul] [tj] [ul] [yk] [ul]
+### Untitled
+Genre: hub
+Tmnspose hy: 0 vt
+Tbmpo: 80 BPM
+[D0] [Sr] [Hu] [IS] [QD] S [O3] S
+[OD] [TS] [IH] [OS] [PD] S [$Q] S
+[WD] [YS] [OH] [PS] [Da] S [%O] S
+D [SZ] [HV] [SB] [Dn] [SB] [OV] [SZ]
+[D0] [Sr] [Hu] [I$] [OD] S [O30] S
+[QD] [TS] [IH] [OS] [PD] S [$QO] S
+[WD] [YS] [OH] [PS] [Da] S [%WO] S
+{Dw%H}-J-Z.... D
+r - O-a-D-[QIPS] T [IP]-S-G - [(PS]
+F-J-[YH] p-b-[WDH] Y [OZ] Y [H0f]
+r [Hu]-Z r [QL] T-L-[IJ] [TG] [WH]
+Y O P a Y O D [O0]-
+a-D r - O-a-D-[QIPS] T [IPSG] - [(PS]
+[EPh] [YPH] [PJo] [WD]-k-[YS]-J-[Oa]-H-[YP]-G-[H0]-
+Z-[Lr]-Z-[Hu]-Z-L-Z-[QH]-Z-[TL]-Z-[IH]-Z-L-Z-[WH]-
+Z-[YI]-Z-[OH]-Z-[Pl]-Z-[Hs]-Z-[WOl]-Z-[(YH] [%WD] [%Wk]-
+D-[Jr]-[ED]-[Tk]-[Dr]-[EL]-[Dr]-[(J]-P-[QYH]-P-[QEYG] D-G-[H30]-
+a-[WG]-[Qa]-[WH]-[Ea]-[rk]-[Wa]-[G7]-a-[(rf]-a-[(QDr] D-G-[I*f]-
+O-[Du]-[YO]-[TS]-[Or]-[Ef]-O-[tD7]-Y-[(S]-[*Y]-[7a]-[^Y]-[%D]-[$Y]-[r^S]-
+u-[0a]-[Qu]-[WP]-[Eu]-[Or]-[Eu]-[(TYo] [YOqr] [EYPwo] Y [%a]-
+Y-[(P]-Y-[Wa]-Y-[(S]-Y-[@P]-E-[^Q]-E-[(I] [^Y]-I-[O3]-
+0-[WO]-[QI]-[WO]-[EP]-[ra]-[WO]-[I7]-r-[Qu]-r-[Yr] [QY]-I-[3u]
+[0f]-[(D]-[*S]-[*a]-[^P] [@(D]-S-[I*D]-F[tD7]-S-[@(a]-P-[!*G]
+[tD7] [r^o] D-[w%]-[w%O] ( W - [D30]
+0 [ru]-O-[0a]-D-[$QIPS] Q [TIP]-S-G Q [@(PS]
+(-J-[EYH] (-b-[%WDH] W [YOZ] W [H30f]
+0 [Hru]-Z 0 [$QL] Q-L-[TIJ] [QG] [%WH]
+W [Yr] W [Ym [%W] [Yr] [WD] [O30]-
+a-D 0 [ru]-O-[0a]-D-[$QIPS] Q [TIPSG] Q
+[@(PS] [(h]-P-[EYH]-P-[(J]-P-[%WD]-k-[WS]U-[YOa]-H-[WP]-G-
+[H30]-Z-[L7]-Z-[WH0]-Z-L-Z-[$QH]-Z-[*L]-Z-[QEH]-Z-L-Z-
+[%H]-Z-[(l]-Z-[WH]-Z-[El]-Z-[Hr]-Z-l-Z-H Q
+[O30]-{aD} 0 [ru]-O-[0a]-D-[$QIPS] Q [TIPSG] Q [@(PS]
+(-J-[EYH] (-b-[%WDH] W [YOZ] W [H30f]
+0 [Hru]-Z 0 [$QL] [QL]-L-[TIJ] [QG] [%WH]
+W [Yr] W [Yr] [%W] [Yr] [WD] {30Q}-
+{aD} 0 [ru] Q-{0a} D-{$QIPS} Q {TIPSG} Q [@(PS]
+[(h]-P-[EYH]-P-[(J]-P-[%WD]-k-[WS]-J-[YOa]-H-[WP]-G-[H30]-
+Z-[L7]-Z-[WH0]-Z-L-Z-[$QH]-Z-[*L]-Z-[QEH]-Z-L-Z-[%H]-
+Z-[(l]-Z-[WH]-Z-[El]-Z-[Ht]-Z-[%Wl]-Z-[@(H] [w%D] [%Wk]-
+D-[Jr]-[ED]-[Tk]-[Dr]-[EL]-[Dr]-[(J]-P-[QYH]-P-[QEYG] D-G-[H30]-
+a-[WG]-[Qa]-[WH]-[Ea]-[rk]-[Wa]-[G7]-a-[(rf]-a-[(QDH D-G-[I*t]-
+O-[Du]-[YO]-[TS]-[Or]-[Ef]-O-[tD7]-Y-[(S]-[*Y]-[7a]-[^Y]-[%D]-[$Y]-[r^S]-
+u-[0a]-[Qu]-[WP]-[Eu]-[Or]-[Eu]-[(TYo] [YOqr] [EYPwo] Y [%a]-
+Y-[(P]-Y-[Wa]-Y-[(S]-Y-[@P]-E-[^Q]-E-[(I] [^Y]-I-[O3]-
+0-[WO]-[QI]-[WO]-[EP]-[ra]-[WO]-[I7]-r-[Qu]-r-[Yr] [QY]-I-[3u]
+[0f]-[(D]-[*S]-[*a]-[^P] [@(D]-S-[I*D]-F[tD7]-S-[@(a]-P-[!*G]
+[tD7] [r^o] D-[w%]-[w%O] ( W - [Hu]-
+O-a-D-[Hu]-a-D-H-[IJ]-S-D-H-[YJ]-S-k-J-[OH]-
+a-k-a-[YJ]-a-G-a-[WH]-a-G-a-[YD]-a-G-a-[Hu]-
+O-a-D-[OH]-a-D-H-[IJ]-S-D-H-[YJ]-S-k-J-[QH]-
+a-k-a-[YL]-S-Z-D-[La]-S-k Y H [Hu]-
+O-a-D-H-a-D-H-[IJ]-S-D-H-[YJ]-S-k-J-[OH]-
+a-k-a-[YJ]-a-G-a-[OH]-a-G-a-[YD]-a-G-a-[Hu]-
+O-a-D-H-a-D-H-[IJ]-S-D-H-[YJ]-S-k-J-[WH]
+Y O P a Y O H [H0]-
+O-[ra]-D-[Hu]-a-[Dr]-H-[QJ]-S-[TD]-H-[IJ]-S-[Tk]-J-[WH]-
+a-[Yk]-a-[PJ]-a-[YG]-a-[OH]-a-[YG]-a-[ID]-a-[YG]-a-[H0]-
+O-[ra]-D-[Hu]-a-[Dr]-H-[QJ]-S-[TD]-H-[IJ]-S-[Tk]-J-[WH]-
+a-[Yk]-a-[OL]-S-[YZ]-D-[La]-S-[Yk] O [YH] [H0]-
+O-[ra]-D-[Hu]-a-[Dr]-H-[QJ]-S-[TD]-H-[IJ]-S-[Tk]-J-[WH]-
+a-[Yk]-a-[PJ]-a-[YG]-a-[OH]-a-[YG]-a-[ID]-a-[YG]-a-[H0]-
+O-[ra]-D-[Hu]-a-[Dr]-H-[QJ]-S-[TD]-H-[IJ]-S-[Tk]-J-[%WH]
+W [Yr] W [Yr] [%W] [Yr] [WH] [H3]-
+[O7]-[0a]-[WD]-[Hr]-a-[WD]-H-[$J]-[*S]-[QD]-[EH]-[TJ]-S-[Ek]-J-[@H]-
+[^a]-[(k]-[Qa]-[EJ]-a-[QG]-a-[%H]-[(a]-[WG]-[ra]-[YD]-a-[Gr]-a-[H3]-
+[O7]-[0a]-[WD]-[Hr]-a-[WD]-H-[$J]-[*S]-[QD]-[EH]-[TJ]-S-[Ek]-J-[%WH]-
+a-[Wk]-a-[YLr]-S-[WZ]-D-[YLr]-S-[%Wk] [Yr] [WH] [H3]-
+[O7]-[0a]-[WD]-[Hr]-a-[WD]-H-[$J]-[*S]-[QD]-[EH]-[TJ]-S-[Ek]-J-[@H]-
+[^a]-[(k]-[Qa]-[EJ]-a-[QG]-a-[%Ha]-(-[WPG]-r-[YOD] [IGr] [H3]-
+[O7]-[0a]-[WD]-[Hr]-a-[WD]-H-[$J]-[*S]-[QD]-[EH]-[TJ]-S-[Ek]-J-[%W]-
+r-[(Y]-O-[Wa]-D-[(H]-k-[ZM-V-[(h]-Z-[Wn]-Z-V ( [H3]-
+[O7]-[0a]-[WD]-[Hr]-a-[WD]-H-[$J]-[*S]-[QD]-[EH]-[TJ]-S-[Ek]-J-[@H]-
+[^a]-[(k]-[Qa]-[EJ]-a-[QG]-a-[%H]-[(a]-[WG]-[ra]-[YD]-a-[Gr]-a-[H3]-
+[O7]-[0a]-[WD]-[Hr]-a-[WD]-H-[$J]-[*S]-[QD]-[EH]-[TJ]-S-[Ek]-J-[%WH]-
+a-[Wk]-a-[YLr]-S-[WZ]-D-[YZr]-D-[%WZ]-D-[YZr]-D-[WG]-G-[V3]-
+[H7]-[0k]-[WZ]-[Vr]-k-[WZ]-V-[$B]-[*L]-[QZ]-[EV]-[TB]-D[Eh]-B-[@V]-
+[^k]-[(h]-[Qk]-[EB]-k-[QC]-k-[%V]-[(k]-[WG]-[rk]-[YZ]-k-[Gr]-k-[V3]-
+[H7]-[0k]-[WZ]-[Vr]-k-[WZ]-V-[$B]-[*L]-[QZ]-[EV]-[TB]-L-[Eh]-B-[%W]-
+m[(Y]-O-[Wa]-D-[(H]-k-[ZM-V-[(h]-Z-[Wn]-Z-V ( [:&'%] -
+[:w%] - [w%]-S-D-k-[qJ5]-H-J-b-[%Wk]-
+D-[Jr]-[ED]-[Tk]-[Dr]-[EL]-[Dr]-[(J]-P-[QYH]-P-[QEYG] D-G-[H30]-
+a-[WG]-[Qa]-[WH]-[Ea]-[rk]-[Wa]-[G7]-a-[(rf]-a-[(QDQ D-G-[I*f]-
+O-[Du]-[YO]-[TS]-[Or]-[Ef]-O-[tD7]-Y-[(S]-[*Y]-[7a]-[^Y]-[%D]-[$Y]-[r^S]-
+u-[0a]-[Qu]-[WP]-[Eu]-[Or]-[Eu]-[(TYo] [YOqM [EYPwo] Y [%a]-
+Y-[(P]-Y-[Wa]-Y-[(S]-Y-[@P]-E-[^O]-E-[(I] [^Y]-I-[O3]-
+0-[WO]-[QI]-[WO]-[EP]-[ra]-[WO]-[I7]-r-[Qu]-r-[Yr] [QY]-I-[3u]
+[0f]-[(D]-[*S]-[*a]-[^P] [@(D]-S-[I*D]-F[tD7]-S-[@(a]-P-[!*O]
+[:t'D7] [:r'^o] D-[w%]-[w%O] ( W Y [%a]-
+Y-[(P]-Y-[Wa]-Y-[(S]-Y-[@P]-E-[^O]-E-[(I] [^Y]-I-[O3]-
+0-[WO]-[QI]-[WO]-[EP]-[ra]-[WO]-[I7]-r-[Qu]-r-[Yr] [QY]-I-[370u]
+f-D-S-a-P [@^(Y] D-S-a-P-G [%*W0]
+x-Z-L-k-J-H-[@(b]-D-[S4q]-a-[P5w]-O-[@(o]-Y-[%a]-
+Y-[(P]-Y-[Wa]-Y-[(S]-Y-[@P]-E-[^O]-E-[(I] [^Y]-I-[O3]-
+0-[WO]-[QI]-[WO]-[EP]-[ra]-[WO]-[I7]-r-[Qu]-r-[Yr] [QY]-I-[3u]
+[0f]-[(D]-[*S]-[*a]-[^P] [@(D]-S-[I*D]-F[tD7]-S-[@(a]-P-[!*G]
+[:t'D7] [:r'^o] D-[w%]-[w%O] ( W - [D0]
+[Sr] [Hu] [IS] [OD] S [G3] S [QD]
+[TS] [IH] [OS] [PD] S [$Q] S [WD]-
+[JL]-[YZk] [OH] [PS] [Da] S [%G] S D
+[SZ] [HV] [SB] [Db] [SB] [OV] [SZ] [D0]
+[Sr] [Hu] [IS] [OD] S [G30] S [QD]
+[TS] [IH] [OS] [PD] S [$QO] S [WD]-
+[JU-[YZk] [OH] [PS] [Da] S [%WO] S [WD]
+S H S D S O S-
